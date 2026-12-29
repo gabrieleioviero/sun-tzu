@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'arte suprema della guerra — Sun Tzu</title>
+<meta name="description" content="«L'arte suprema della guerra è sottomettere il nemico senza combattere.» — Sun Tzu">
+<meta property="og:title" content="L'arte suprema della guerra — Sun Tzu">
+<meta property="og:description" content="«L'arte suprema della guerra è sottomettere il nemico senza combattere.»">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='10' fill='%23b3261e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f3e6cf' font-family='serif'>孫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0b0a;
+    --paper: #f3e6cf;
+    --gold: #c9a45c;
+    --red: #b3261e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100svh;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Paesaggio a inchiostro */
+  .scene {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .grain {
+    position: fixed; inset: 0; pointer-events: none;
+    opacity: .18; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5,4,3,.85) 100%);
+  }
+
+  .fog { animation: drift 40s ease-in-out infinite alternate; }
+  .fog.slow { animation-duration: 60s; animation-direction: alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+
+  .birds { animation: fly 28s linear infinite; }
+  @keyframes fly { from { transform: translate(-10%, 0); } to { transform: translate(110%, -6%); } }
+
+  /* Testo */
+  main {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    max-width: 52rem;
+  }
+  .quote {
+    font-size: clamp(1.9rem, 5.4vw, 3.6rem);
+    line-height: 1.18;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: .005em;
+    text-shadow: 0 2px 30px rgba(0,0,0,.8);
+    opacity: 0; transform: translateY(14px);
+    animation: rise 1.8s .5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .quote .mark {
+    color: var(--gold);
+    font-style: normal;
+  }
+  .rule {
+    width: 0; height: 1px; margin: 2rem auto 1.4rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: grow 1.4s 1.8s ease forwards;
+  }
+  .author {
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fade 1.4s 2.4s ease forwards;
+  }
+  .seal {
+    display: inline-grid; place-items: center;
+    margin-top: 1.6rem;
+    width: 3.4rem; height: 3.4rem;
+    background: var(--red);
+    color: var(--paper);
+    font-family: "Ma Shan Zheng", serif;
+    font-size: 1.35rem; line-height: 1;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 3px rgba(243,230,207,.25), 0 6px 24px rgba(179,38,30,.35);
+    writing-mode: vertical-rl;
+    opacity: 0; transform: scale(1.4) rotate(-8deg);
+    animation: stamp .5s 3.1s cubic-bezier(.3,1.6,.5,1) forwards;
+  }
+  .vertical {
+    position: fixed; z-index: 2;
+    right: clamp(1rem, 4vw, 3rem); top: 50%;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    font-family: "Ma Shan Zheng", serif;
+    font-size: clamp(1.2rem, 2.6vw, 2rem);
+    letter-spacing: .35em;
+    color: rgba(243,230,207,.28);
+    opacity: 0; animation: fade 3s 1.2s ease forwards;
+  }
+  @media (max-width: 640px) { .vertical { display: none; } }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes grow { to { width: min(14rem, 50vw); } }
+  @keyframes stamp { to { opacity: 1; transform: scale(1) rotate(-4deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16110e"/>
+      <stop offset=".55" stop-color="#2a1f18"/>
+      <stop offset="1" stop-color="#120e0b"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0533f" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#e0533f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fogG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9c9ad" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#d9c9ad" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d9c9ad" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .04" numOctaves="3" seed="4" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="18"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a4a3e"/><stop offset="1" stop-color="#5a4a3e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2e26"/><stop offset="1" stop-color="#3a2e26" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1612"/><stop offset="1" stop-color="#0d0b0a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- Sole rosso -->
+  <circle cx="1160" cy="300" r="260" fill="url(#sunGlow)"/>
+  <circle cx="1160" cy="300" r="120" fill="#b3261e" opacity=".9" filter="url(#ink)"/>
+
+  <!-- Montagne lontane -->
+  <path filter="url(#ink)" fill="url(#m1)" opacity=".75"
+    d="M0 620 L120 520 L210 560 L330 400 L420 470 L520 360 L610 450 L700 420 L820 300 L930 430 L1040 380 L1150 470 L1260 350 L1380 440 L1480 390 L1600 470 L1600 1000 L0 1000Z"/>
+
+  <rect class="fog slow" x="-200" y="430" width="2000" height="220" fill="url(#fogG)"/>
+
+  <!-- Montagne medie -->
+  <path filter="url(#ink)" fill="url(#m2)"
+    d="M0 720 L90 640 L180 690 L300 540 L380 600 L460 560 L560 680 L680 610 L760 650 L900 520 L1000 620 L1100 590 L1220 680 L1330 560 L1430 640 L1520 600 L1600 650 L1600 1000 L0 1000Z"/>
+
+  <rect class="fog" x="-200" y="600" width="2000" height="240" fill="url(#fogG)"/>
+
+  <!-- Pagoda su una rupe -->
+  <g fill="#120e0b" filter="url(#ink)" opacity=".95">
+    <path d="M220 1000 L230 820 L270 760 L330 740 L380 770 L410 840 L420 1000Z"/>
+    <g transform="translate(318 560)">
+      <rect x="-8" y="150" width="16" height="40"/>
+      <path d="M-46 150 Q0 132 46 150 L36 158 L-36 158Z"/>
+      <rect x="-20" y="112" width="40" height="38"/>
+      <path d="M-58 112 Q0 88 58 112 L44 120 L-44 120Z"/>
+      <rect x="-16" y="76" width="32" height="36"/>
+      <path d="M-48 76 Q0 54 48 76 L36 84 L-36 84Z"/>
+      <rect x="-12" y="44" width="24" height="32"/>
+      <path d="M-38 44 Q0 26 38 44 L28 50 L-28 50Z"/>
+      <rect x="-2" y="4" width="4" height="24"/>
+    </g>
+    <rect x="312" y="710" width="12" height="40"/>
+  </g>
+
+  <!-- Primo piano -->
+  <path filter="url(#ink)" fill="url(#m3)"
+    d="M0 860 L140 800 L300 850 L470 780 L640 860 L820 820 L1000 880 L1180 800 L1340 850 L1480 790 L1600 830 L1600 1000 L0 1000Z"/>
+
+  <!-- Ramo di pino -->
+  <g fill="none" stroke="#0a0807" stroke-linecap="round" filter="url(#ink)">
+    <path d="M1620 80 C1500 110 1430 170 1340 190 C1280 205 1230 240 1190 290" stroke-width="14"/>
+    <path d="M1430 160 C1400 120 1360 110 1320 115" stroke-width="7"/>
+    <path d="M1300 205 C1270 240 1230 250 1190 252" stroke-width="6"/>
+  </g>
+  <g fill="#0a0807" filter="url(#ink)">
+    <ellipse cx="1320" cy="110" rx="70" ry="22"/>
+    <ellipse cx="1240" cy="245" rx="80" ry="24"/>
+    <ellipse cx="1170" cy="285" rx="55" ry="18"/>
+    <ellipse cx="1460" cy="140" rx="85" ry="26"/>
+  </g>
+
+  <!-- Uccelli -->
+  <g class="birds" fill="none" stroke="#0a0807" stroke-width="3" stroke-linecap="round">
+    <path d="M200 260 q12 -12 24 0 q12 -12 24 0"/>
+    <path d="M260 230 q9 -9 18 0 q9 -9 18 0"/>
+    <path d="M300 275 q8 -8 16 0 q8 -8 16 0"/>
+  </g>
+</svg>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<div class="vertical" aria-hidden="true">不戰而屈人之兵</div>
+
+<main>
+  <p class="quote"><span class="mark">«</span>L'arte suprema della guerra è sottomettere il nemico senza combattere.<span class="mark">»</span></p>
+  <div class="rule"></div>
+  <p class="author">— Sun Tzu</p>
+  <div class="seal" aria-hidden="true">孫子</div>
+</main>
+
+<script>
+  // In verticale inquadra il sole e il ramo di pino
+  const svg = document.querySelector('.scene');
+  const frame = () => svg.setAttribute('viewBox', innerWidth / innerHeight < 0.9 ? '880 0 720 1000' : '0 0 1600 1000');
+  frame(); addEventListener('resize', frame);
+</script>
+</body>
+</html>
