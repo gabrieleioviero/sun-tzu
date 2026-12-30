@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L'arte suprema della guerra — Sun Tzu</title>
-<meta name="description" content="«L'arte suprema della guerra è sottomettere il nemico senza combattere.» — Sun Tzu">
-<meta property="og:title" content="L'arte suprema della guerra — Sun Tzu">
-<meta property="og:description" content="«L'arte suprema della guerra è sottomettere il nemico senza combattere.»">
+<title>L'eccellenza suprema — Sun Tzu</title>
+<meta name="description" content="«L'eccellenza suprema è sconfiggere il nemico senza combattere.» — Sun Tzu">
+<meta property="og:title" content="L'eccellenza suprema — Sun Tzu">
+<meta property="og:description" content="«L'eccellenza suprema è sconfiggere il nemico senza combattere.»">
 <meta name="theme-color" content="#0d0b0a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='8' width='84' height='84' rx='10' fill='%23b3261e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f3e6cf' font-family='serif'>孫</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,6 +66,7 @@
     font-weight: 500;
     font-style: italic;
     letter-spacing: .005em;
+    text-wrap: balance;
     text-shadow: 0 2px 30px rgba(0,0,0,.8);
     opacity: 0; transform: translateY(14px);
     animation: rise 1.8s .5s cubic-bezier(.2,.7,.2,1) forwards;
@@ -111,8 +112,12 @@
     letter-spacing: .35em;
     color: rgba(243,230,207,.28);
     opacity: 0; animation: fade 3s 1.2s ease forwards;
+    white-space: nowrap; line-height: 1.8;
   }
-  @media (max-width: 640px) { .vertical { display: none; } }
+  @media (max-width: 640px) {
+    .vertical { display: none; }
+    .quote { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+  }
 
   @keyframes rise { to { opacity: 1; transform: none; } }
   @keyframes fade { to { opacity: 1; } }
@@ -222,10 +227,10 @@
 <div class="grain"></div>
 <div class="vignette"></div>
 
-<div class="vertical" aria-hidden="true">不戰而屈人之兵</div>
+<div class="vertical" aria-hidden="true">不戰而屈人之兵<br>善之善者也</div>
 
 <main>
-  <p class="quote"><span class="mark">«</span>L'arte suprema della guerra è sottomettere il nemico senza combattere.<span class="mark">»</span></p>
+  <p class="quote"><span class="mark">«</span>L'eccellenza suprema è sconfiggere il nemico senza combattere.<span class="mark">»</span></p>
   <div class="rule"></div>
   <p class="author">— Sun Tzu</p>
   <div class="seal" aria-hidden="true">孫子</div>
